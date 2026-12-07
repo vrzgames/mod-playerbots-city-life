@@ -21,6 +21,7 @@
 #include "PlayerbotAI.h"
 #include "Playerbots.h"
 #include "Random.h"
+#include "SpellHistory.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "TemporarySummon.h"
@@ -273,7 +274,7 @@ namespace CityLife
         uint32 matches = 0;
         for (auto const& [spellId, learned] : player->GetSpellMap())
         {
-            if (!player->HasActiveSpell(spellId) || player->HasSpellCooldown(spellId) ||
+            if (!player->HasActiveSpell(spellId) || player->GetSpellHistory()->HasCooldown(spellId) ||
                 !IsPureCompanionSpell(sSpellMgr->GetSpellInfo(spellId), player))
                 continue;
             if (urand(1, ++matches) == 1)
